@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Norton</title>
+
+    <style>
+        :root {
+            --bg: #f5f0e7;
+            --paper: #fbf8f1;
+            --ink: #171717;
+            --muted: #62594f;
+            --brown: #79583f;
+            --line: #d8cbbb;
+            --card: #eee7dc;
+            --nav: #f5f0e7
+        }
+
+        body.dark {
+            --bg: #101820;
+            --paper: #17232d;
+            --ink: #f5f2ec;
+            --muted: #c5cbd0;
+            --brown: #d9b58d;
+            --line: #40515d;
+            --card: #1d2c37;
+            --nav: #101820
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.65 Arial, sans-serif;
+            transition: background .55s ease, color .55s ease
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--nav);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 19px 5.5%;
+            gap: 22px
+        }
+
+        .brand {
+            font-size: 17px;
+            letter-spacing: 3px;
+            font-weight: bold
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 23px;
+            flex-wrap: wrap
+        }
+
+        .navlinks a {
+            font-size: 11px;
+            letter-spacing: 1px;
+            font-weight: bold;
+            color: var(--muted);
+            padding: 7px 0;
+            border-bottom: 2px solid transparent
+        }
+
+        .navlinks a:hover,
+        .navlinks a.active {
+            color: var(--ink);
+            border-color: var(--brown)
+        }
+
+        .theme {
+            border: 1px solid var(--muted);
+            border-radius: 30px;
+            padding: 8px 13px;
+            background: transparent;
+            color: var(--ink);
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+        main {
+            width: min(1120px, 89%);
+            margin: auto
+        }
+
+        .pagehead {
+            padding: 82px 0 50px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 52px;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: end;
+            gap: 30px
+        }
+
+        .kicker,
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--brown);
+            font-weight: bold;
+            margin-bottom: 14px
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            line-height: 1.1
+        }
+
+        .pagehead h1 {
+            font-size: clamp(48px, 7vw, 84px);
+            letter-spacing: -3px;
+            color: var(--ink)
+        }
+
+        .pagehead h1 span {
+            color: var(--brown)
+        }
+
+        .pagehead p,
+        .muted {
+            color: var(--muted)
+        }
+
+        .pagehead p {
+            max-width: 420px
+        }
+
+        .section {
+            margin: 0 0 72px
+        }
+
+        .section h2 {
+            font-size: clamp(30px, 4vw, 46px);
+            margin-bottom: 22px
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            padding: 27px;
+            transition: background .55s ease, color .55s ease, border-color .55s ease, transform .35s ease, box-shadow .35s ease
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 32px rgba(0, 0, 0, .09)
+        }
+
+        img {
+            transition: transform .55s ease, filter .55s ease
+        }
+
+        a,
+        button {
+            transition: color .35s ease, background .35s ease, border-color .35s ease
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        p + p {
+            margin-top: 10px
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 27px 5.5%;
+            margin-top: 85px;
+            color: var(--muted);
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .reveal {
+            animation: rise .7s both
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .7s ease, transform .7s ease
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(16px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @media(max-width:760px) {
+            .navbar {
+                align-items: flex-start;
+                flex-wrap: wrap;
+                padding: 15px 5%
+            }
+
+            .navlinks {
+                order: 3;
+                width: 100%;
+                gap: 14px
+            }
+
+            .navlinks a {
+                font-size: 10px
+            }
+
+            .pagehead {
+                grid-template-columns: 1fr;
+                padding: 58px 0 34px;
+                gap: 16px
+            }
+
+            .grid2,
+            .grid3 {
+                grid-template-columns: 1fr
+            }
+
+            main {
+                width: 90%
+            }
+
+            .card {
+                padding: 21px
+            }
+
+            footer {
+                margin-top: 55px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a class="brand" href="index.html">NORTON</a>
+
+        <div class="navlinks">
+            <a href="index.html">HOME</a>
+            <a href="background.html">BACKGROUND</a>
+            <a href="education.html">EDUCATION</a>
+            <a href="experience.html">EXPERIENCE</a>
+            <a href="gallery.html">GALLERY</a>
+            <a class="active" href="contact.html">CONTACT</a>
+        </div>
+
+        <button class="theme" onclick="toggleTheme()">DARK MODE</button>
+    </nav>
+
+    <main>
+
+        <section class="pagehead">
+            <div>
+                <div class="kicker">05 / CONTACT</div>
+                <h1>Let's keep <span>in touch.</span></h1>
+            </div>
+
+            <p>Feel free to reach out through any of the platforms below.</p>
+        </section>
+
+        <section class="section grid2">
+
+            <div class="card">
+                <div class="section-label">CONTACT DETAILS</div>
+                <h2>Get in touch.</h2>
+
+                <p>
+                    <b>Email</b><br>
+                    <a href="mailto:norton.13nn@gmail.com">norton.13nn@gmail.com</a>
+                </p>
+
+                <p>
+                    <b>Phone</b><br>
+                    012-674 7765
+                </p>
+
+                <p>
+                    <b>TikTok</b><br>
+                    <a href="https://tiktok.com/@roms_romz" target="_blank">@roms_romz</a>
+                </p>
+
+                <p>
+                    <b>Instagram</b><br>
+                    <a href="https://www.instagram.com/norton.nn13?rpxt=dGU0MHdwMjk4Ynd6" target="_blank">norton.nn13</a>
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="section-label">LOCATION</div>
+                <h2>UiTM Kota Samarahan.</h2>
+
+                <p class="muted">Sarawak, Malaysia</p>
+
+                <iframe
+                    title="UiTM Kota Samarahan map"
+                    src="https://www.google.com/maps?q=UiTM%20Kota%20Samarahan%201%2C%20Sarawak%2C%20Malaysia&output=embed"
+                    width="100%"
+                    height="300"
+                    style="border:0;margin-top:20px"
+                    loading="lazy">
+                </iframe>
+
+                <p>
+                    <a href="https://maps.app.goo.gl/xwwjLm1P1EkjRS2M8?g_st=aw" target="_blank">Open in Google Maps ↗</a>
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <span> Norton · Personal Website</span>
+        <span>Statement of Responsibility: This website was created by Adam Najmi for academic purposes.</span>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const items = document.querySelectorAll('.section,.card,.school,.photo');
+
+            items.forEach(el => el.classList.add('scroll-reveal'));
+
+            const io = new IntersectionObserver(entries => entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    io.unobserve(e.target)
+                }
+            }), {
+                threshold: .08
+            });
+
+            items.forEach(el => io.observe(el))
+        });
+
+        function applyTheme() {
+            let d = localStorage.getItem('nortonTheme') === 'dark';
+
+            document.body.classList.toggle('dark', d);
+
+            let b = document.querySelector('.theme');
+
+            if (b) b.textContent = d ? 'LIGHT MODE' : 'DARK MODE'
+        }
+
+        function toggleTheme() {
+            localStorage.setItem('nortonTheme', document.body.classList.contains('dark') ? 'light' : 'dark');
+            applyTheme()
+        }
+
+        document.addEventListener('DOMContentLoaded', applyTheme)
+    </script>
+
+</body>
+</html>

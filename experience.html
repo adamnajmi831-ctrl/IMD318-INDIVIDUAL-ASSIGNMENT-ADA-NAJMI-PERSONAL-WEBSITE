@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experience | Norton</title>
+
+    <style>
+        :root {
+            --bg: #f5f0e7;
+            --paper: #fbf8f1;
+            --ink: #171717;
+            --muted: #62594f;
+            --brown: #79583f;
+            --line: #d8cbbb;
+            --card: #eee7dc;
+            --nav: #f5f0e7;
+        }
+
+        body.dark {
+            --bg: #101820;
+            --paper: #17232d;
+            --ink: #f5f2ec;
+            --muted: #c5cbd0;
+            --brown: #d9b58d;
+            --line: #40515d;
+            --card: #1d2c37;
+            --nav: #101820;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.65 Arial, sans-serif;
+            transition: background .55s ease, color .55s ease;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--nav);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 19px 5.5%;
+            gap: 22px;
+        }
+
+        .brand {
+            font-size: 17px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 23px;
+            flex-wrap: wrap;
+        }
+
+        .navlinks a {
+            font-size: 11px;
+            letter-spacing: 1px;
+            font-weight: bold;
+            color: var(--muted);
+            padding: 7px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .navlinks a:hover,
+        .navlinks a.active {
+            color: var(--ink);
+            border-color: var(--brown);
+        }
+
+        .theme {
+            border: 1px solid var(--muted);
+            border-radius: 30px;
+            padding: 8px 13px;
+            background: transparent;
+            color: var(--ink);
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .theme:hover {
+            background: var(--brown);
+            color: white;
+            border-color: var(--brown);
+        }
+
+        main {
+            width: min(1120px, 89%);
+            margin: auto;
+        }
+
+        .pagehead {
+            padding: 82px 0 50px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 65px;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: end;
+            gap: 30px;
+        }
+
+        .kicker,
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--brown);
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .pagehead h1 {
+            font-size: clamp(48px, 7vw, 84px);
+            letter-spacing: -3px;
+            color: var(--ink);
+        }
+
+        .pagehead h1 span {
+            color: var(--brown);
+        }
+
+        .pagehead p,
+        .muted {
+            color: var(--muted);
+        }
+
+        .pagehead p {
+            max-width: 420px;
+        }
+
+        .section {
+            margin: 0 auto 85px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(32px, 4vw, 46px);
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            padding: 30px;
+            transition: background .55s ease, color .55s ease,
+                border-color .55s ease, transform .35s ease,
+                box-shadow .35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 32px rgba(0, 0, 0, .09);
+        }
+
+        img {
+            transition: transform .55s ease, filter .55s ease;
+        }
+
+        a,
+        button {
+            transition: color .35s ease, background .35s ease,
+                border-color .35s ease;
+        }
+
+        .section-label {
+            text-align: center;
+        }
+
+        /* EXPERIENCE INTRO */
+
+        .experience-intro {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 65px;
+            align-items: center;
+            margin: 0 auto 85px;
+            max-width: 1000px;
+        }
+
+        .experience-intro .section-label {
+            text-align: left;
+        }
+
+        .experience-intro h2 {
+            font-size: clamp(34px, 4vw, 48px);
+            margin-bottom: 20px;
+        }
+
+        .experience-intro p {
+            color: var(--muted);
+            max-width: 560px;
+        }
+
+        .experience-portrait {
+            width: 100%;
+            height: auto;
+            max-height: 490px;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+        }
+
+        .experience-portrait:hover {
+            transform: scale(1.025);
+        }
+
+        /* ACHIEVEMENTS */
+
+        .achievement-section {
+            max-width: 950px;
+        }
+
+        .achievement-card {
+            width: 100%;
+            margin: auto;
+        }
+
+        .achievement-list {
+            padding-left: 22px;
+            margin-top: 15px;
+        }
+
+        .achievement-list li {
+            padding-left: 7px;
+            margin-bottom: 13px;
+        }
+
+        .achievement-photos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-top: 32px;
+        }
+
+        .achievement-photo {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        .achievement-photo img {
+            display: block;
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .achievement-photo img:hover {
+            transform: scale(1.035);
+        }
+
+        .achievement-photo p {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 1px;
+            padding: 13px 5px 5px;
+        }
+
+        /* WORK EXPERIENCE */
+
+        .work-section {
+            max-width: 950px;
+        }
+
+        .work-card {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .work-item {
+            padding: 10px 15px;
+            border-left: 2px solid var(--brown);
+        }
+
+        .work-item h3 {
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .work-item p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* A BIG STEP */
+
+        .big-step {
+            max-width: 950px;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 45px 55px;
+        }
+
+        .step-card p {
+            font-size: 17px;
+            line-height: 1.9;
+            color: var(--muted);
+            max-width: 760px;
+            margin: auto;
+        }
+
+        /* WHAT MATTERS MOST */
+
+        .matters-section {
+            max-width: 950px;
+        }
+
+        .matters-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .matters-card {
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            padding: 35px;
+        }
+
+        .matters-card h3 {
+            font-size: 29px;
+            margin-bottom: 16px;
+        }
+
+        .matters-card p {
+            color: var(--muted);
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        .reminder-card {
+            background: var(--paper);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reminder-card::before,
+        .reminder-card::after {
+            content: "✦";
+            position: absolute;
+            color: var(--brown);
+            opacity: .45;
+            font-size: 25px;
+        }
+
+        .reminder-card::before {
+            top: 20px;
+            left: 24px;
+        }
+
+        .reminder-card::after {
+            bottom: 20px;
+            right: 24px;
+        }
+
+        .reminder-small {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--brown);
+            margin-bottom: 22px;
+        }
+
+        .reminder-quote {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: clamp(28px, 3.5vw, 39px);
+            line-height: 1.3;
+            color: var(--brown);
+            margin-bottom: 18px;
+        }
+
+        .reminder-caption {
+            font-size: 12px;
+            letter-spacing: .5px;
+            color: var(--muted);
+        }
+
+        /* A LITTLE MOMENT */
+
+        .moment-section {
+            max-width: 1000px;
+        }
+
+        .moment-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 38px;
+        }
+
+        .moment-card {
+            width: 100%;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            overflow: hidden;
+            transition: background .55s ease, transform .35s ease,
+                box-shadow .35s ease;
+        }
+
+        .moment-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 32px rgba(0, 0, 0, .09);
+        }
+
+        .moment-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 650px;
+            object-fit: contain;
+            object-position: center;
+            background: var(--card);
+        }
+
+        /* MOMENT VIDEO */
+
+        .moment-card video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .moment-content {
+            padding: 25px 32px 30px;
+        }
+
+        .moment-content h3 {
+            font-size: 27px;
+            margin-bottom: 12px;
+            color: var(--ink);
+        }
+
+        .moment-content p {
+            font-size: 15px;
+            color: var(--muted);
+            max-width: 850px;
+        }
+
+        .moment-number {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--brown);
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 27px 5.5%;
+            margin-top: 85px;
+            color: var(--muted);
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* SCROLL REVEAL ANIMATION */
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* MOBILE */
+
+        @media(max-width:760px) {
+            .navbar {
+                align-items: flex-start;
+                flex-wrap: wrap;
+                padding: 15px 5%;
+            }
+
+            .navlinks {
+                order: 3;
+                width: 100%;
+                gap: 14px;
+            }
+
+            .navlinks a {
+                font-size: 10px;
+            }
+
+            .pagehead {
+                grid-template-columns: 1fr;
+                padding: 58px 0 34px;
+                gap: 16px;
+            }
+
+            main {
+                width: 90%;
+            }
+
+            .experience-intro {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                margin-bottom: 65px;
+            }
+
+            .experience-intro .section-label {
+                text-align: center;
+            }
+
+            .experience-intro > div {
+                text-align: center;
+            }
+
+            .experience-intro p {
+                margin: auto;
+            }
+
+            .experience-portrait {
+                max-width: 300px;
+                max-height: 400px;
+                margin: 0 auto;
+            }
+
+            .achievement-photos {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .achievement-photo img {
+                height: auto;
+                max-height: 420px;
+                object-fit: contain;
+            }
+
+            .work-card {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .work-item {
+                padding: 5px 15px;
+            }
+
+            .step-card {
+                padding: 30px 22px;
+            }
+
+            .step-card p {
+                font-size: 15px;
+            }
+
+            .matters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .matters-card {
+                min-height: 230px;
+                padding: 28px 22px;
+            }
+
+            .moment-grid {
+                gap: 25px;
+            }
+
+            .moment-card img {
+                max-height: 450px;
+            }
+
+            .moment-card video {
+                aspect-ratio: 16 / 9;
+            }
+
+            .moment-content {
+                padding: 20px;
+            }
+
+            .moment-content h3 {
+                font-size: 24px;
+            }
+
+            footer {
+                margin-top: 55px;
+            }
+        }
+
+        /* REDUCE ANIMATION IF DEVICE PREFERS IT */
+
+        @media(prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a class="brand" href="index.html">NORTON</a>
+
+        <div class="navlinks">
+            <a href="index.html">HOME</a>
+            <a href="background.html">BACKGROUND</a>
+            <a href="education.html">EDUCATION</a>
+            <a class="active" href="experience.html">EXPERIENCE</a>
+            <a href="gallery.html">GALLERY</a>
+            <a href="contact.html">CONTACT</a>
+        </div>
+
+        <button class="theme" onclick="toggleTheme()">DARK MODE</button>
+    </nav>
+
+    <main>
+
+        <section class="pagehead scroll-reveal">
+            <div>
+                <div class="kicker">03 / EXPERIENCE</div>
+                <h1>Lessons along <span>the way.</span></h1>
+            </div>
+
+            <p>Experiences that helped me grow, become more independent and understand myself better.</p>
+        </section>
+
+        <!-- EXPERIENCE INTRO -->
+
+        <section class="experience-intro scroll-reveal">
+            <div>
+                <div class="section-label">MY JOURNEY</div>
+                <h2>Every experience leaves a lesson.</h2>
+                <p>Throughout my journey, I have experienced different challenges and opportunities. Each one has taught me something valuable and helped shape the person I am today.</p>
+            </div>
+
+            <img class="experience-portrait" src="images/nortonexp.jpg" alt="Norton portrait">
+        </section>
+
+        <!-- 01 ACHIEVEMENTS -->
+
+        <section class="section achievement-section scroll-reveal">
+
+            <div class="section-heading">
+                <div class="section-label">01 / ACHIEVEMENTS</div>
+                <h2>Small milestones.</h2>
+                <p>Every achievement, big or small, represents an effort, a lesson and a step forward.</p>
+            </div>
+
+            <div class="card achievement-card">
+
+                <ul class="achievement-list">
+                    <li>Served as a head prefect in primary school.</li>
+                    <li>Participated in a state-level camp at Kiuli Camping Site, Tamparuli.</li>
+                    <li>Represented my secondary school in athletics.</li>
+                    <li>Received the Dean's Award at UiTM.</li>
+                    <li>Received an internship certificate from Pustaka Negeri Sarawak.</li>
+                </ul>
+
+                <div class="achievement-photos">
+
+                    <div class="achievement-photo">
+                        <img src="images/nortondean.jpeg" alt="Norton's Dean's Award">
+                        <p>DEAN'S AWARD</p>
+                    </div>
+
+                    <div class="achievement-photo">
+                        <img src="images/nortondeanfriends.jpeg" alt="Norton with friends during Dean's Award">
+                        <p>A MOMENT WITH FRIENDS</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 WORK EXPERIENCE -->
+
+        <section class="section work-section scroll-reveal">
+
+            <div class="section-heading">
+                <div class="section-label">02 / WORK EXPERIENCE</div>
+                <h2>Learning by doing.</h2>
+                <p>Different working experiences that taught me responsibility, discipline and teamwork.</p>
+            </div>
+
+            <div class="card work-card">
+
+                <div class="work-item">
+                    <h3>Library Internship</h3>
+                    <p>Assisted with library programmes, events and community activities at Pustaka Negeri Sarawak.</p>
+                </div>
+
+                <div class="work-item">
+                    <h3>Security Guard</h3>
+                    <p>Gained experience in responsibility, alertness and discipline.</p>
+                </div>
+
+                <div class="work-item">
+                    <h3>Factory Worker</h3>
+                    <p>Learned to follow work procedures and cooperate with others.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 03 A BIG STEP -->
+
+        <section class="section big-step scroll-reveal">
+
+            <div class="section-heading">
+                <div class="section-label">03 / A BIG STEP</div>
+                <h2>Learning to stand on my own.</h2>
+            </div>
+
+            <div class="card step-card">
+                <p>Travelling alone to Sarawak to continue my studies was one of the most unforgettable experiences in my life. It was not easy at first, but it taught me to become more independent, adapt to a new environment and build my confidence.</p>
+            </div>
+
+        </section>
+
+        <!-- 04 WHAT MATTERS MOST -->
+
+        <section class="section matters-section scroll-reveal">
+
+            <div class="section-heading">
+                <div class="section-label">04 / WHAT MATTERS MOST</div>
+                <h2>Moments worth keeping.</h2>
+                <p>Some things in life may seem simple, but they mean the most.</p>
+            </div>
+
+            <div class="matters-grid">
+
+                <div class="card matters-card">
+                    <h3>Family.</h3>
+                    <p>Spending time with my family is one of the most meaningful things in my life. Those simple moments are the ones I value the most.</p>
+                </div>
+
+                <div class="card matters-card reminder-card">
+                    <div class="reminder-small">A LITTLE REMINDER</div>
+                    <div class="reminder-quote">“Just be yourself.”</div>
+                    <p class="reminder-caption">Stay true to who you are.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 05 A LITTLE MOMENT -->
+
+        <section class="section moment-section scroll-reveal">
+
+            <div class="section-heading">
+                <div class="section-label">05 / A LITTLE MOMENT</div>
+                <h2>Experiences worth remembering.</h2>
+                <p>A collection of moments, people and experiences that made my journey meaningful.</p>
+            </div>
+
+            <div class="moment-grid">
+
+                <div class="moment-card scroll-reveal">
+                    <img src="images/xtra1.jpeg" alt="Giving Back community service programme">
+                    <div class="moment-content">
+                        <span class="moment-number">MOMENT 01</span>
+                        <h3>Giving Back.</h3>
+                        <p>A moment from the UiTM Curriculum Community Service Programme during my second semester. It was a meaningful experience that allowed me to contribute and work together with others.</p>
+                    </div>
+                </div>
+
+                <div class="moment-card scroll-reveal">
+                    <img src="images/xtra2.jpeg" alt="SCALF 2026 at Pustaka Negeri Sarawak">
+                    <div class="moment-content">
+                        <span class="moment-number">MOMENT 02</span>
+                        <h3>SCALF 2026.</h3>
+                        <p>The Sarawak Children Art and Literature Festival was one of the memorable events during my internship at Pustaka Negeri Sarawak. It gave me the opportunity to experience and be part of a meaningful programme.</p>
+                    </div>
+                </div>
+
+                <div class="moment-card scroll-reveal">
+                    <img src="images/xtra3.jpeg" alt="Belajai Storyteller programme">
+                    <div class="moment-content">
+                        <span class="moment-number">MOMENT 03</span>
+                        <h3>Belajai Storyteller.</h3>
+                        <p>An interesting experience involving storytellers from Korea, Indonesia and Australia, including visits to kindergartens around Kuching. It was a wonderful opportunity to see how stories bring people together.</p>
+                    </div>
+                </div>
+
+                <div class="moment-card scroll-reveal">
+                    <img src="images/xtra4.jpeg" alt="Friendly staff at Pustaka Negeri Sarawak">
+                    <div class="moment-content">
+                        <span class="moment-number">MOMENT 04</span>
+                        <h3>Good People, Good Memories.</h3>
+                        <p>Grateful to have met friendly and supportive staff at Pustaka Negeri Sarawak. Their kindness made my internship experience even more meaningful.</p>
+                    </div>
+                </div>
+
+                <div class="moment-card scroll-reveal">
+                    <img src="images/xtra5.jpeg" alt="CDIM1105A community outreach programme">
+                    <div class="moment-content">
+                        <span class="moment-number">MOMENT 05</span>
+                        <h3>Growing Together.</h3>
+                        <p>A community outreach experience with my CDIM1105A classmates at Little Caliph, Kota Samarahan. A moment filled with teamwork, learning and shared experiences.</p>
+                    </div>
+                </div>
+
+                <!-- 06 SCALF TEASER VIDEO -->
+
+                <div class="moment-card scroll-reveal">
+                    <video controls preload="metadata">
+                        <source src="video/teaser.mp4" type="video/mp4">
+                        Your browser does not support the video element.
+                    </video>
+
+                    <div class="moment-content">
+                        <span class="moment-number">MOMENT 06</span>
+                        <h3>Behind the Teaser.</h3>
+                        <p>A teaser video I created for SCALF 2026 during my internship at Pustaka Negeri Sarawak. It was a rewarding experience to have my work approved by the Pustaka team and selected to be shared across Pustaka Negeri Sarawak's social media platforms.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div> Norton · Personal Website</div>
+        <div>Statement of Responsibility: This website was created by Adam Najmi for academic purposes.</div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* DARK MODE */
+
+        function applyTheme() {
+            const savedTheme = localStorage.getItem("nortonTheme");
+            const button = document.querySelector(".theme");
+
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark");
+                button.textContent = "LIGHT MODE";
+            } else {
+                document.body.classList.remove("dark");
+                button.textContent = "DARK MODE";
+            }
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+
+            const isDark = document.body.classList.contains("dark");
+
+            localStorage.setItem("nortonTheme", isDark ? "dark" : "light");
+
+            document.querySelector(".theme").textContent =
+                isDark ? "LIGHT MODE" : "DARK MODE";
+        }
+
+        applyTheme();
+
+
+        /* SCROLL REVEAL ANIMATION */
+
+        const revealElements = document.querySelectorAll(".scroll-reveal");
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealElements.forEach((element) => {
+            revealObserver.observe(element);
+        });
+
+    </script>
+
+</body>
+</html>
